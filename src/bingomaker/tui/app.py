@@ -291,7 +291,7 @@ class BingoMakerApp(App[None]):
             return
         finally:
             self.call_from_thread(setattr, generate_button, "disabled", False)
-
+        plural = "board" if len(config.people) == 1 else "boards"
         self.call_from_thread(
-            self.notify, f"Generated {len(config.people)} board(s) in {board_dir}"
+            self.notify, f"Generated {len(config.people)} {plural} in {board_dir}"
         )
