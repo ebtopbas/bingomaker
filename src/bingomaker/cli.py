@@ -35,8 +35,8 @@ def _run_generate(args: argparse.Namespace) -> None:
             output_path=output_path,
         )
         print(f"Wrote {output_path}")
-
-    print(f"Generated {len(config.people)} board(s) in {board_dir}")
+    plural = "board" if len(config.people) == 1 else "boards"
+    print(f"Generated {len(config.people)} {plural} in {board_dir}")
 
 
 def _run_tui(args: argparse.Namespace) -> None:
